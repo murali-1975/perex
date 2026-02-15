@@ -606,6 +606,56 @@ export async function getExpenses({ page = 1, limit = 10, query = '' }: { page?:
     };
 }
 
+export async function getFinancialYearStats() {
+    const session = await auth();
+    if (!session?.user?.id) return { living: 0, lifestyle: 0, family: 0 };
+    const userId = session.user.id;
+
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth(); // 0-11
+
+    // Financial Year: April 1st to March 31st
+    // If current month is Jan-Mar (0-2), start year is previous year
+    const startYear = currentMonth < 3 ? currentYear - 1 : currentYear;
+    const endYear = startYear + 1;
+
+    const startDate = new Date(startYear, 3, 1); // April 1st
+    const endDate = new Date(endYear, 2, 31, 23, 59, 59); // March 31st
+
+    // Fetch expenses within financial year
+    const expenses = await prisma.expense.findMany({
+        where: {
+            userId,
+            date: {
+                gte: startDate,
+                lte: endDate,
+            },
+        },
+        include: {
+            category: true,
+        },
+    });
+
+    let living = 0;
+    let lifestyle = 0;
+    let family = 0;
+
+    // Aggregate based on category name (case-insensitive)
+    expenses.forEach(exp => {
+        const categoryName = exp.category.name.toLowerCase();
+        if (categoryName.includes('living')) {
+            living += exp.amount;
+        } else if (categoryName.includes('lifestyle')) {
+            lifestyle += exp.amount;
+        } else if (categoryName.includes('family')) {
+            family += exp.amount;
+        }
+    });
+
+    return { living, lifestyle, family };
+}
+
 // --- Bulk Upload Action ---
 import * as XLSX from 'xlsx';
 

@@ -5,8 +5,8 @@ import { CategoryChart } from "@/components/DashboardCharts";
 import { BiggestSpendChart } from "@/components/BiggestSpendChart";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { AddExpenseButton } from "@/components/AddExpenseButton";
-import { Wallet, PieChart } from 'lucide-react';
-import { getDashboardStats, getExpenseFormData, getTopExpensesBySubCategory } from "@/app/actions";
+import { Wallet, PieChart, Home as HomeIcon, Heart, Users } from 'lucide-react';
+import { getDashboardStats, getExpenseFormData, getTopExpensesBySubCategory, getFinancialYearStats } from "@/app/actions";
 
 export default async function Home({
   searchParams,
@@ -25,11 +25,13 @@ export default async function Home({
   const [
     { totalExpense, categoryChart, recentExpenses },
     { categories, modes },
-    topExpenses
+    topExpenses,
+    fyStats
   ] = await Promise.all([
     getDashboardStats(),
     getExpenseFormData(),
-    getTopExpensesBySubCategory(timeframe)
+    getTopExpensesBySubCategory(timeframe),
+    getFinancialYearStats()
   ]);
 
   return (
@@ -37,24 +39,27 @@ export default async function Home({
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatsCard
+          title="Living Expense (FY)"
+          value={`₹${fyStats.living.toLocaleString()}`}
+          icon={HomeIcon}
+          className="bg-blue-50/50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-800"
+        />
+        <StatsCard
+          title="Lifestyle Expense (FY)"
+          value={`₹${fyStats.lifestyle.toLocaleString()}`}
+          icon={Heart}
+          className="bg-pink-50/50 dark:bg-pink-900/10 border-pink-100 dark:border-pink-800"
+        />
+        <StatsCard
+          title="Family Expense (FY)"
+          value={`₹${fyStats.family.toLocaleString()}`}
+          icon={Users}
+          className="bg-green-50/50 dark:bg-green-900/10 border-green-100 dark:border-green-800"
+        />
+        <StatsCard
           title="Total Expense"
           value={`₹${totalExpense.toLocaleString()}`}
           icon={Wallet}
-        />
-        <StatsCard
-          title="Monthly Budget"
-          value="₹60,000"
-          icon={PieChart}
-        />
-        <StatsCard
-          title="Remaining"
-          value={`₹${(60000 - totalExpense).toLocaleString()}`}
-          icon={Wallet}
-        />
-        <StatsCard
-          title="Categories"
-          value={categoryChart.length.toString()}
-          icon={PieChart}
         />
       </div>
 
