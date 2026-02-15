@@ -1166,7 +1166,7 @@ export async function createBulkBudgets(budgets: { subCategoryId: string; month:
     );
 
     revalidatePath('/budgets');
-    revalidatePath('/add-budgets');
+    revalidatePath('/budgets');
     revalidatePath('/');
 
     return {

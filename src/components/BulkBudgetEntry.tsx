@@ -126,20 +126,24 @@ export function BulkBudgetEntry({ subCategories, months }: BulkBudgetEntryProps)
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             {/* Header */}
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700">
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">Add Budgets for Multiple Months</h1>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    Set budgets for {months.map(m => m.label).join(', ')}. Amounts are pre-filled with 6-month averages.
-                </p>
+            <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-pink-50 dark:bg-pink-900/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                <div className="relative z-10">
+                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">Bulk Budget Entry</h1>
+                    <p className="text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+                        Effortlessly plan ahead by setting budgets for {months.map(m => m.label).join(', ')} at once.
+                        We've pre-filled the amounts based on your 6-month spending average to give you a head start.
+                    </p>
+                </div>
             </div>
 
             {/* Success/Error Message */}
             {message && (
-                <div className={`p-4 rounded-xl flex items-center gap-3 ${message.type === 'success'
-                        ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300 border border-green-200 dark:border-green-800'
-                        : 'bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800'
+                <div className={`p-4 rounded-xl flex items-center gap-3 animate-fade-in ${message.type === 'success'
+                    ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300 border border-green-200 dark:border-green-800'
+                    : 'bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800'
                     }`}>
                     {message.type === 'success' ? (
                         <CheckCircle2 className="w-5 h-5" />
@@ -154,65 +158,72 @@ export function BulkBudgetEntry({ subCategories, months }: BulkBudgetEntryProps)
             <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700">
-                            <tr>
-                                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                        <thead>
+                            <tr className="bg-gray-50/50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700">
+                                <th className="px-6 py-5 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     Sub-Category
                                 </th>
-                                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                                <th className="px-6 py-5 text-left text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     Category
                                 </th>
-                                <th className="px-6 py-4 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                                <th className="px-6 py-5 text-right text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     6-Mo Avg
                                 </th>
                                 {months.map(m => (
-                                    <th key={`${m.month}-${m.year}`} className="px-6 py-4 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                                    <th key={`${m.month}-${m.year}`} className="px-6 py-5 text-right text-xs font-bold text-[#ff3366] uppercase tracking-wider bg-pink-50/30 dark:bg-pink-900/10">
                                         {m.label}
                                     </th>
                                 ))}
-                                <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                                <th className="px-6 py-5 text-center text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     Actions
                                 </th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                             {subCategories.map(sc => (
-                                <tr key={sc.subCategoryId} className="hover:bg-gray-50 dark:hover:bg-gray-900/30 transition-colors">
-                                    <td className="px-6 py-4 text-sm font-medium text-gray-800 dark:text-gray-100">
-                                        {sc.subCategoryName}
+                                <tr key={sc.subCategoryId} className="group hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors">
+                                    <td className="px-6 py-4">
+                                        <div className="font-semibold text-gray-800 dark:text-gray-100">
+                                            {sc.subCategoryName}
+                                        </div>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
-                                        {sc.categoryName}
+                                    <td className="px-6 py-4">
+                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                            {sc.categoryName}
+                                        </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-right text-gray-600 dark:text-gray-400">
-                                        <div>
+                                    <td className="px-6 py-4 text-right">
+                                        <div className="font-medium text-gray-600 dark:text-gray-300">
                                             ₹{sc.sixMonthAverage.toLocaleString('en-IN')}
                                         </div>
-                                        <div className="text-xs text-gray-400 dark:text-gray-500">
-                                            ({sc.monthsWithData} month{sc.monthsWithData > 1 ? 's' : ''})
+                                        <div className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-0.5">
+                                            {sc.monthsWithData} Mo Data
                                         </div>
                                     </td>
                                     {months.map(m => {
                                         const key = `${m.month}-${m.year}`;
                                         return (
-                                            <td key={key} className="px-6 py-4">
-                                                <input
-                                                    type="number"
-                                                    value={budgets[sc.subCategoryId][key]}
-                                                    onChange={(e) => handleAmountChange(sc.subCategoryId, key, e.target.value)}
-                                                    min="0"
-                                                    step="1"
-                                                    className="w-full px-3 py-2 text-right border border-gray-200 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#ff3366] text-sm"
-                                                />
+                                            <td key={key} className="px-6 py-4 bg-pink-50/10 dark:bg-pink-900/5 group-hover:bg-pink-50/20 dark:group-hover:bg-pink-900/10 transition-colors">
+                                                <div className="relative">
+                                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">₹</span>
+                                                    <input
+                                                        type="number"
+                                                        value={budgets[sc.subCategoryId][key]}
+                                                        onChange={(e) => handleAmountChange(sc.subCategoryId, key, e.target.value)}
+                                                        min="0"
+                                                        step="1"
+                                                        className="w-full pl-6 pr-3 py-2 text-right font-medium border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#ff3366] focus:border-transparent transition-all shadow-sm"
+                                                    />
+                                                </div>
                                             </td>
                                         );
                                     })}
                                     <td className="px-6 py-4 text-center">
                                         <button
                                             onClick={() => copyToAllMonths(sc.subCategoryId)}
-                                            className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium"
+                                            className="text-xs font-semibold text-[#ff3366] hover:text-[#ff1a4d] hover:bg-pink-50 dark:hover:bg-pink-900/20 px-3 py-1.5 rounded-lg transition-colors"
                                         >
-                                            Copy to All
+                                            Copy All
                                         </button>
                                     </td>
                                 </tr>
@@ -223,17 +234,17 @@ export function BulkBudgetEntry({ subCategories, months }: BulkBudgetEntryProps)
             </div>
 
             {/* Save Button */}
-            <div className="flex justify-end gap-4">
+            <div className="sticky bottom-6 flex justify-end gap-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl p-4 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 z-20">
                 <button
                     onClick={() => router.push('/budgets')}
-                    className="px-6 py-3 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    className="px-6 py-2.5 text-gray-600 dark:text-gray-300 font-semibold hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSubmit}
                     disabled={isSubmitting}
-                    className="flex items-center gap-2 px-6 py-3 bg-[#ff3366] text-white rounded-xl font-semibold hover:bg-[#ff1a4d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 px-8 py-2.5 bg-[#ff3366] text-white rounded-xl font-bold shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                     {isSubmitting ? (
                         <>
