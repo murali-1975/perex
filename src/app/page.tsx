@@ -42,19 +42,16 @@ export default async function Home({
           title="Living Expense (FY)"
           value={`₹${fyStats.living.toLocaleString()}`}
           icon={HomeIcon}
-          className="bg-blue-50/50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-800"
         />
         <StatsCard
           title="Lifestyle Expense (FY)"
           value={`₹${fyStats.lifestyle.toLocaleString()}`}
           icon={Heart}
-          className="bg-pink-50/50 dark:bg-pink-900/10 border-pink-100 dark:border-pink-800"
         />
         <StatsCard
           title="Family Expense (FY)"
           value={`₹${fyStats.family.toLocaleString()}`}
           icon={Users}
-          className="bg-green-50/50 dark:bg-green-900/10 border-green-100 dark:border-green-800"
         />
         <StatsCard
           title="Total Expense"
