@@ -42,13 +42,13 @@ export function BiggestSpendChart({ data, initialTimeframe = 'month' }: BiggestS
     ];
 
     return (
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 h-[300px]">
+        <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 h-[300px]">
             <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold text-gray-800 dark:text-gray-100">Biggest Spend</h3>
+                <h3 className="font-bold text-gray-800">Biggest Spend</h3>
                 <select
                     value={timeframe}
                     onChange={(e) => handleTimeframeChange(e.target.value)}
-                    className="text-xs border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-1.5 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-700 outline-none cursor-pointer hover:border-[#ff3366] transition-colors"
+                    className="text-xs border border-gray-200 rounded-lg px-3 py-1.5 text-gray-600 bg-white outline-none cursor-pointer hover:border-[#ff3366] transition-colors"
                 >
                     {timeframeOptions.map(option => (
                         <option key={option.value} value={option.value}>
